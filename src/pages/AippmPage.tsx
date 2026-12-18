@@ -5,9 +5,13 @@ import { gsap } from '../lib/gsapSetup';
 
 interface AippmPageProps {
   onOpenRegister: (preselectedRole?: string) => void;
+  onSwitchCommittee: () => void;
 }
 
-export const AippmPage: React.FC<AippmPageProps> = ({ onOpenRegister }) => {
+export const AippmPage: React.FC<AippmPageProps> = ({
+  onOpenRegister,
+  onSwitchCommittee,
+}) => {
   const mainRef = useRef<HTMLElement | null>(null);
   const titleLines = ['ALL INDIA', 'POLITICAL', 'PARTIES MEET'];
 
@@ -158,11 +162,16 @@ export const AippmPage: React.FC<AippmPageProps> = ({ onOpenRegister }) => {
         </div>
 
         {/* Hero Foreground: Full-Viewport Proportional Layout matching reference */}
-        <div className="relative z-10 mx-auto w-full px-6 py-10 sm:px-[4.2vw] sm:py-[clamp(2.5rem,6vh,5rem)]">
+        <div className="relative z-10 mx-auto w-full px-6 py-10 sm:px-[4.2vw] sm:py-[clamp(2.25rem,5.5vh,4.5rem)]">
           <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:items-end lg:gap-[2.5vw]">
-            {/* Left: Hero Text & Small Description Only */}
+            {/* Left: Committee Hierarchy, Title & Description */}
             <div className="md:col-span-7">
-              <h1 className="font-hero text-[clamp(2.75rem,min(5.85vw,10.5vh),7.5rem)] font-bold leading-[0.94] tracking-[-0.02em] text-[#FAF8F4] [text-shadow:0_4px_32px_rgba(0,0,0,0.95),0_2px_10px_rgba(0,0,0,0.85)]">
+              <div className="aippm-hero-fade mb-[clamp(0.7rem,1.4vh,1.15rem)] inline-flex items-center gap-3 font-mono text-[clamp(10px,min(1.05vw,1.85vh),13px)] tracking-[0.22em] text-[#BFBDB8] [text-shadow:0_2px_10px_rgba(0,0,0,0.9)]">
+                <span className="h-px w-6 bg-[#852D35]" aria-hidden="true" />
+                <span>MODEL UNITED NATIONS · COMMITTEE 02 · AIPPM</span>
+              </div>
+
+              <h1 className="font-hero text-[clamp(2.5rem,min(5.35vw,9.4vh),6.75rem)] font-bold leading-[0.94] tracking-[-0.02em] text-[#FAF8F4] [text-shadow:0_4px_32px_rgba(0,0,0,0.95),0_2px_10px_rgba(0,0,0,0.85)]">
                 {titleLines.map((line, idx) => (
                   <span key={`${line}-${idx}`} className="block overflow-hidden">
                     <span className="aippm-hero-word inline-block">{line}</span>
@@ -170,11 +179,11 @@ export const AippmPage: React.FC<AippmPageProps> = ({ onOpenRegister }) => {
                 ))}
               </h1>
 
-              <p className="aippm-hero-fade mt-[clamp(1.1rem,2.3vh,2rem)] max-w-[26.5em] text-[clamp(1rem,min(1.72vw,3.05vh),2rem)] leading-[1.52] text-[#BFBDB8] [text-shadow:0_2px_14px_rgba(0,0,0,0.85)]">
+              <p className="aippm-hero-fade mt-[clamp(1rem,2.1vh,1.85rem)] max-w-[26.5em] text-[clamp(1rem,min(1.68vw,2.95vh),1.9rem)] leading-[1.52] text-[#BFBDB8] [text-shadow:0_2px_14px_rgba(0,0,0,0.85)]">
                 {AIPPM_DATA.intro}
               </p>
 
-              <div className="aippm-hero-fade mt-[clamp(1.5rem,3.4vh,2.75rem)]">
+              <div className="aippm-hero-fade mt-[clamp(1.4rem,3.1vh,2.5rem)] flex flex-wrap items-center gap-x-[clamp(1.5rem,2.4vw,2.75rem)] gap-y-4">
                 <button
                   type="button"
                   onClick={() => onOpenRegister()}
@@ -182,6 +191,15 @@ export const AippmPage: React.FC<AippmPageProps> = ({ onOpenRegister }) => {
                 >
                   <span>REGISTER NOW</span>
                   <ArrowRight className="h-[1em] w-[1em] transition-transform duration-150 group-hover:translate-x-1" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={onSwitchCommittee}
+                  className="group inline-flex items-center gap-2 border-b border-[#F0EEE9]/25 pb-1 font-mono text-[clamp(11px,min(1.05vw,1.85vh),14px)] tracking-[0.16em] text-[#BFBDB8] transition-colors duration-150 hover:border-[#852D35] hover:text-[#F0EEE9] cursor-pointer whitespace-nowrap shrink-0 [text-shadow:0_2px_10px_rgba(0,0,0,0.9)]"
+                >
+                  <span>COMMITTEE 01: UNHRC</span>
+                  <ArrowRight className="h-[1em] w-[1em] text-[#852D35] transition-transform duration-150 group-hover:translate-x-1" />
                 </button>
               </div>
             </div>

@@ -6,7 +6,7 @@
  * clearly marked as editable placeholders.
  */
 
-export type EventSlug = 'mun' | 'aippm';
+export type EventSlug = 'unhrc' | 'aippm';
 
 export interface EventDetailField {
   id: string;
@@ -57,16 +57,19 @@ export interface AippmRole {
 }
 
 export const SITE_META = {
-  parentEventName: 'CONCLAVE',
-  parentEventDescriptor: 'Annual Collegiate Diplomatic & Parliamentary Forum',
+  parentEventName: 'MODEL UNITED NATIONS',
+  parentEventShort: 'MUN',
+  parentEventDescriptor: 'Annual Collegiate Diplomatic & Parliamentary Conference',
   editionLabel: '2026 Edition',
   contactEmail: '[secretariat@college-event.edu — Placeholder]',
-  instagramHandle: '[@college.conclave — Placeholder]',
+  instagramHandle: '[@college.mun — Placeholder]',
 };
 
 export const MUN_DATA = {
-  slug: 'mun' as EventSlug,
-  title: 'MODEL UNITED NATIONS',
+  slug: 'unhrc' as EventSlug,
+  committeeCode: 'UNHRC',
+  committeeLabel: 'COMMITTEE 01',
+  title: 'UNITED NATIONS HUMAN RIGHTS COUNCIL',
   tagline: 'THE ART OF DIPLOMACY.',
   heroImage: '/src/assets/images/mun_assembly_hero_1797614560001.jpg',
   heroImageAlt: 'Monochrome architectural photograph of an international United Nations diplomatic assembly hall',
@@ -197,6 +200,8 @@ export const MUN_DATA = {
 
 export const AIPPM_DATA = {
   slug: 'aippm' as EventSlug,
+  committeeCode: 'AIPPM',
+  committeeLabel: 'COMMITTEE 02',
   title: 'ALL INDIA POLITICAL PARTIES MEET',
   tagline: 'WHERE IDEAS MEET IDEOLOGIES.',
   heroImage: '/src/assets/images/aippm_sansad_exterior_panorama_1797615013969.jpg',

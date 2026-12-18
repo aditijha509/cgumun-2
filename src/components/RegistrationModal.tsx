@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { X, Check, ArrowRight } from 'lucide-react';
-import { AIPPM_DATA, EventSlug, MUN_DATA } from '../data/eventData';
+import { AIPPM_DATA, EventSlug } from '../data/eventData';
 
 interface RegistrationModalProps {
   isOpen: boolean;
@@ -35,14 +35,21 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
   const [error, setError] = useState('');
   const [receipt, setReceipt] = useState<SubmissionRecord | null>(null);
 
+  const unhrcOptions = [
+    'UNHRC — General Country Delegation',
+    'UNHRC — Gender Equality & Discrimination',
+    'UNHRC — Child Labour & Human Trafficking',
+    'UNHRC — Freedom of Speech & Refugee Rights',
+  ];
+
   useEffect(() => {
     setSelectedEvent(initialEvent);
     if (preselectedOption) {
       setPreference(preselectedOption);
     } else {
       setPreference(
-        initialEvent === 'mun'
-          ? MUN_DATA.committees[0].name
+        initialEvent === 'unhrc'
+          ? unhrcOptions[0]
           : AIPPM_DATA.roles[0].title
       );
     }
@@ -61,8 +68,8 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
   if (!isOpen) return null;
 
   const optionList =
-    selectedEvent === 'mun'
-      ? MUN_DATA.committees.map((c) => c.name)
+    selectedEvent === 'unhrc'
+      ? unhrcOptions
       : AIPPM_DATA.roles.map((r) => r.title);
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -124,7 +131,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
         <div className="flex items-start justify-between gap-4 border-b border-[#303030] pb-6">
           <div>
             <p className="font-mono text-[11px] tracking-[0.14em] text-[#929292]">
-              DELEGATE APPLICATION DOSSIER
+              MODEL UNITED NATIONS · DELEGATE APPLICATION
             </p>
             <h2
               id="registration-modal-title"
@@ -157,11 +164,12 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                 <p className="mt-2 text-sm text-[#929292] leading-relaxed">
                   Your provisional application for{' '}
                   <span className="text-[#F0EEE9]">
-                    {receipt.event === 'mun'
-                      ? 'Model United Nations (MUN)'
-                      : 'All India Political Parties Meet (AIPPM)'}
+                    Model United Nations —{' '}
+                    {receipt.event === 'unhrc'
+                      ? 'UNHRC (United Nations Human Rights Council)'
+                      : 'AIPPM (All India Political Parties Meet)'}
                   </span>{' '}
-                  has been saved locally. Official allotment confirmation and fee payment instructions will follow once final event dates and committees are published.
+                  has been saved locally. Official allotment confirmation and fee payment instructions will follow once final event dates and matrices are published.
                 </p>
               </div>
             </div>
@@ -177,7 +185,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
               </div>
               <div className="flex justify-between gap-4 py-3">
                 <dt className="font-mono text-xs text-[#929292]">
-                  {receipt.event === 'mun' ? 'COMMITTEE PREFERENCE' : 'BENCH PREFERENCE'}
+                  {receipt.event === 'unhrc' ? 'UNHRC TRACK PREFERENCE' : 'PORTFOLIO PREFERENCE'}
                 </dt>
                 <dd className="text-[#F0EEE9] text-right">{receipt.preference}</dd>
               </div>
@@ -202,29 +210,29 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="pt-6 space-y-6" noValidate>
-            {/* Forum Switcher */}
+            {/* Committee Switcher */}
             <div>
               <label className="block font-mono text-[11px] tracking-[0.12em] text-[#929292] mb-2.5">
-                SELECT FORUM
+                SELECT COMMITTEE (MODEL UNITED NATIONS)
               </label>
               <div className="grid grid-cols-2 border border-[#303030]">
                 <button
                   type="button"
                   onClick={() => {
-                    setSelectedEvent('mun');
-                    setPreference(MUN_DATA.committees[0].name);
+                    setSelectedEvent('unhrc');
+                    setPreference(unhrcOptions[0]);
                   }}
                   className={`py-3 px-4 text-left transition-colors cursor-pointer ${
-                    selectedEvent === 'mun'
+                    selectedEvent === 'unhrc'
                       ? 'bg-[#151515] text-[#F0EEE9] border-b-2 border-b-[#852D35]'
                       : 'bg-[#090909] text-[#929292] hover:text-[#F0EEE9]'
                   }`}
                 >
                   <span className="block font-mono text-[10px] tracking-[0.12em] text-[#929292]">
-                    FORUM 01
+                    COMMITTEE 01
                   </span>
                   <span className="mt-0.5 block font-serif text-lg">
-                    Model United Nations
+                    UNHRC
                   </span>
                 </button>
                 <button
@@ -240,7 +248,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                   }`}
                 >
                   <span className="block font-mono text-[10px] tracking-[0.12em] text-[#929292]">
-                    FORUM 02
+                    COMMITTEE 02
                   </span>
                   <span className="mt-0.5 block font-serif text-lg">
                     AIPPM
@@ -328,7 +336,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                   htmlFor="reg-preference"
                   className="block font-mono text-[11px] tracking-[0.12em] text-[#929292] mb-2"
                 >
-                  {selectedEvent === 'mun' ? 'COMMITTEE PREFERENCE' : 'BENCH / ROLE PREFERENCE'}
+                  {selectedEvent === 'unhrc' ? 'AGENDA / DELEGATION TRACK' : 'PORTFOLIO / BENCH PREFERENCE'}
                 </label>
                 <select
                   id="reg-preference"

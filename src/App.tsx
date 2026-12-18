@@ -6,13 +6,13 @@ import { MunPage } from './pages/MunPage';
 import { AippmPage } from './pages/AippmPage';
 
 function resolveInitialPage(): EventSlug {
-  if (typeof window === 'undefined') return 'mun';
+  if (typeof window === 'undefined') return 'unhrc';
   const path = window.location.pathname.toLowerCase();
   const hash = window.location.hash.toLowerCase();
   if (path.includes('aippm') || hash.includes('aippm')) {
     return 'aippm';
   }
-  return 'mun';
+  return 'unhrc';
 }
 
 export default function App() {
@@ -34,9 +34,9 @@ export default function App() {
 
   useEffect(() => {
     document.title =
-      activePage === 'mun'
-        ? 'Model United Nations — Conclave'
-        : 'All India Political Parties Meet (AIPPM) — Conclave';
+      activePage === 'unhrc'
+        ? 'UNHRC — Model United Nations'
+        : 'AIPPM — Model United Nations';
   }, [activePage]);
 
   const handleNavigatePage = (slug: EventSlug) => {
@@ -63,10 +63,16 @@ export default function App() {
       />
 
       <div key={activePage} className="flex-1 flex flex-col min-h-0 page-enter">
-        {activePage === 'mun' ? (
-          <MunPage onOpenRegister={handleOpenRegister} />
+        {activePage === 'unhrc' ? (
+          <MunPage
+            onOpenRegister={handleOpenRegister}
+            onSwitchCommittee={() => handleNavigatePage('aippm')}
+          />
         ) : (
-          <AippmPage onOpenRegister={handleOpenRegister} />
+          <AippmPage
+            onOpenRegister={handleOpenRegister}
+            onSwitchCommittee={() => handleNavigatePage('unhrc')}
+          />
         )}
       </div>
 
