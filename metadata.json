@@ -1,0 +1,6 @@
+{
+  "name": "Conclave — MUN & AIPPM",
+  "description": "Dedicated editorial event detail pages for Model United Nations (MUN) and All India Political Parties Meet (AIPPM).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
