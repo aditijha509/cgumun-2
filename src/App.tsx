@@ -1,18 +1,26 @@
 import { useEffect, useState } from 'react';
-import { EventSlug } from './data/eventData';
+import { AIPPM_DATA, EventSlug, MUN_DATA, MUN_OVERVIEW_DATA } from './data/eventData';
 import { SiteHeader } from './components/SiteHeader';
 import { RegistrationModal } from './components/RegistrationModal';
+import { OverviewPage } from './pages/OverviewPage';
+import { CommitteesPage } from './pages/CommitteesPage';
 import { MunPage } from './pages/MunPage';
 import { AippmPage } from './pages/AippmPage';
 
 function resolveInitialPage(): EventSlug {
-  if (typeof window === 'undefined') return 'unhrc';
+  if (typeof window === 'undefined') return 'overview';
   const path = window.location.pathname.toLowerCase();
   const hash = window.location.hash.toLowerCase();
+  if (path.includes('committees') || hash.includes('committees')) {
+    return 'committees';
+  }
   if (path.includes('aippm') || hash.includes('aippm')) {
     return 'aippm';
   }
-  return 'unhrc';
+  if (path.includes('unhrc') || hash.includes('unhrc')) {
+    return 'unhrc';
+  }
+  return 'overview';
 }
 
 export default function App() {
@@ -33,18 +41,38 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    document.title =
-      activePage === 'unhrc'
-        ? 'UNHRC — Model United Nations'
-        : 'AIPPM — Model United Nations';
+    const preloadTimer = window.setTimeout(() => {
+      [
+        MUN_OVERVIEW_DATA.heroImage,
+        MUN_DATA.heroImage,
+        AIPPM_DATA.heroImage,
+      ].forEach((src) => {
+        const img = new Image();
+        img.src = src;
+      });
+    }, 350);
+    return () => window.clearTimeout(preloadTimer);
+  }, []);
+
+  useEffect(() => {
+    if (activePage === 'committees') {
+      document.title = 'Committees — Model United Nations';
+    } else if (activePage === 'unhrc') {
+      document.title = 'UNHRC — Model United Nations';
+    } else if (activePage === 'aippm') {
+      document.title = 'AIPPM — Model United Nations';
+    } else {
+      document.title = 'Model United Nations — UNHRC & AIPPM';
+    }
   }, [activePage]);
 
   const handleNavigatePage = (slug: EventSlug) => {
     setActivePage(slug);
+    const targetUrl = slug === 'overview' ? '/' : `/${slug}`;
     try {
-      window.history.pushState({}, '', `/${slug}`);
+      window.history.pushState({}, '', targetUrl);
     } catch {
-      window.location.hash = `#${slug}`;
+      window.location.hash = slug === 'overview' ? '' : `#${slug}`;
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -55,15 +83,29 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-svh md:h-svh md:overflow-hidden flex flex-col bg-[#090909] text-[#F0EEE9]">
+    <div
+      className={`min-h-svh flex flex-col bg-[#090909] text-[#F0EEE9] ${
+        activePage === 'overview' || activePage === 'committees'
+          ? 'md:h-svh md:overflow-hidden'
+          : ''
+      }`}
+    >
       <SiteHeader
         activePage={activePage}
         onNavigatePage={handleNavigatePage}
-        onOpenRegister={() => handleOpenRegister()}
       />
 
-      <div key={activePage} className="flex-1 flex flex-col min-h-0 page-enter">
-        {activePage === 'unhrc' ? (
+      <div key={activePage} className="flex-1 flex flex-col min-h-0">
+        {activePage === 'overview' ? (
+          <OverviewPage
+            onOpenRegister={handleOpenRegister}
+            onNavigate={handleNavigatePage}
+          />
+        ) : activePage === 'committees' ? (
+          <CommitteesPage
+            onSelectCommittee={(slug) => handleNavigatePage(slug)}
+          />
+        ) : activePage === 'unhrc' ? (
           <MunPage
             onOpenRegister={handleOpenRegister}
             onSwitchCommittee={() => handleNavigatePage('aippm')}

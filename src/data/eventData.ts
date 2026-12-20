@@ -6,7 +6,7 @@
  * clearly marked as editable placeholders.
  */
 
-export type EventSlug = 'unhrc' | 'aippm';
+export type EventSlug = 'overview' | 'committees' | 'unhrc' | 'aippm';
 
 export interface EventDetailField {
   id: string;
@@ -57,12 +57,42 @@ export interface AippmRole {
 }
 
 export const SITE_META = {
-  parentEventName: 'MODEL UNITED NATIONS',
-  parentEventShort: 'MUN',
+  parentEventName: 'CGUMUN',
+  parentEventShort: 'CGUMUN',
   parentEventDescriptor: 'Annual Collegiate Diplomatic & Parliamentary Conference',
   editionLabel: '2026 Edition',
   contactEmail: '[secretariat@college-event.edu — Placeholder]',
   instagramHandle: '[@college.mun — Placeholder]',
+};
+
+export const MUN_OVERVIEW_DATA = {
+  slug: 'overview' as EventSlug,
+  eyebrow: 'ANNUAL DIPLOMATIC & PARLIAMENTARY CONFERENCE',
+  title: 'MODEL UNITED NATIONS',
+  heroImage: '/src/assets/images/mun_assembly_hero_1797614560001.jpg',
+  heroImageAlt: 'Monochrome architectural photograph of an international United Nations diplomatic assembly hall',
+  intro:
+    'Model United Nations is a collegiate simulation of diplomacy and public policy where delegates step into the roles of international envoys and political leaders—debating critical issues, negotiating alliances, and drafting solutions.',
+  heroMeta: {
+    date: '[Event Dates — Placeholder]',
+    venue: '[Campus Auditorium & Seminar Complex — Placeholder]',
+  },
+  committees: [
+    {
+      slug: 'unhrc' as EventSlug,
+      index: '01',
+      code: 'UNHRC',
+      fullName: 'United Nations Human Rights Council',
+      summary: 'Global human rights, gender equality, free speech & refugee rights.',
+    },
+    {
+      slug: 'aippm' as EventSlug,
+      index: '02',
+      code: 'AIPPM',
+      fullName: 'All India Political Parties Meet',
+      summary: 'Indian politics, national policies & legislative solutions.',
+    },
+  ],
 };
 
 export const MUN_DATA = {
@@ -71,9 +101,9 @@ export const MUN_DATA = {
   committeeLabel: 'COMMITTEE 01',
   title: 'UNITED NATIONS HUMAN RIGHTS COUNCIL',
   tagline: 'THE ART OF DIPLOMACY.',
-  heroImage: '/src/assets/images/mun_assembly_hero_1797614560001.jpg',
-  heroImageAlt: 'Monochrome architectural photograph of an international United Nations diplomatic assembly hall',
-  heroFigureCaption: 'Plate 01 — General Assembly Chamber, Diplomatic Seating',
+  heroImage: '/src/assets/images/mun_committee_rights_1797614559701.jpg',
+  heroImageAlt: 'Monochrome architectural photograph of an international human rights palace colonnade',
+  heroFigureCaption: 'Plate 01 — United Nations Human Rights Council Colonnade',
   intro:
     'Represent nations in the UNHRC to debate gender equality, child labour, human trafficking, discrimination, free speech, and refugee rights—and propose global human rights solutions.',
   heroMeta: {
@@ -211,7 +241,7 @@ export const AIPPM_DATA = {
   closingBackdropAlt: 'Monumental monochrome wide-angle view inside the Indian Parliamentary Lok Sabha assembly chamber',
   editionStamp: 'NATIONAL-LEVEL PARLIAMENTARY COMMITTEE · INDIAN POLITICS & POLICY',
   intro:
-    'Debate Indian politics, question national policies, and propose legislative solutions for India’s development.',
+    'Represent Indian political parties and leaders to debate unemployment, education, electoral reforms, women’s reservation, and constitutional issues—questioning policies and proposing solutions for India’s development.',
   heroMeta: {
     date: '[Event Dates — Placeholder]',
     venue: '[Main Legislative Hall / Auditorium — Placeholder]',

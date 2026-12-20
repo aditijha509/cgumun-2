@@ -2,6 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { X, Check, ArrowRight } from 'lucide-react';
 import { AIPPM_DATA, EventSlug } from '../data/eventData';
 
+type CommitteeSlug = 'unhrc' | 'aippm';
+
 interface RegistrationModalProps {
   isOpen: boolean;
   initialEvent: EventSlug;
@@ -11,7 +13,7 @@ interface RegistrationModalProps {
 
 interface SubmissionRecord {
   referenceId: string;
-  event: EventSlug;
+  event: CommitteeSlug;
   fullName: string;
   email: string;
   institution: string;
@@ -25,7 +27,9 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
   preselectedOption = '',
   onClose,
 }) => {
-  const [selectedEvent, setSelectedEvent] = useState<EventSlug>(initialEvent);
+  const normalizedInitial: CommitteeSlug =
+    initialEvent === 'aippm' ? 'aippm' : 'unhrc';
+  const [selectedEvent, setSelectedEvent] = useState<CommitteeSlug>(normalizedInitial);
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
@@ -43,18 +47,18 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
   ];
 
   useEffect(() => {
-    setSelectedEvent(initialEvent);
+    setSelectedEvent(normalizedInitial);
     if (preselectedOption) {
       setPreference(preselectedOption);
     } else {
       setPreference(
-        initialEvent === 'unhrc'
+        normalizedInitial === 'unhrc'
           ? unhrcOptions[0]
           : AIPPM_DATA.roles[0].title
       );
     }
     setError('');
-  }, [initialEvent, preselectedOption, isOpen]);
+  }, [normalizedInitial, preselectedOption, isOpen]);
 
   useEffect(() => {
     if (!isOpen) return;
