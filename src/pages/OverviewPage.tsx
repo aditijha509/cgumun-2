@@ -117,11 +117,6 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
           <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:items-end lg:gap-[2.5vw]">
             {/* Left: Overall Event Title & Brief Info */}
             <div className="md:col-span-7">
-              <div className="overview-hero-fade mb-[clamp(0.7rem,1.4vh,1.15rem)] inline-flex items-center gap-3 font-mono text-[clamp(10px,min(1.05vw,1.85vh),13px)] tracking-[0.22em] text-[#BFBDB8] [text-shadow:0_2px_10px_rgba(0,0,0,0.9)]">
-                <span className="h-px w-6 bg-[#852D35]" aria-hidden="true" />
-                <span>{MUN_OVERVIEW_DATA.eyebrow}</span>
-              </div>
-
               <h1 className="font-hero text-[clamp(2.55rem,10.6vw,3.75rem)] md:text-[clamp(2.4rem,min(5.3vw,9.6vh),6.75rem)] font-bold leading-[0.94] tracking-[-0.02em] text-[#FAF8F4] [text-shadow:0_4px_32px_rgba(0,0,0,0.95),0_2px_10px_rgba(0,0,0,0.85)]">
                 {titleLines.map((line, idx) => (
                   <span key={`${line}-${idx}`} className="block overflow-hidden">
@@ -191,7 +186,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
                     COMMITTEES
                   </dt>
                   <dd className="mt-1 font-serif text-[clamp(16px,min(1.75vw,3.1vh),28px)] leading-snug text-[#F0EEE9]/90">
-                    UNHRC &amp; AIPPM
+                    UNHRC, AIPPM &amp; IP
                   </dd>
                 </div>
               </dl>

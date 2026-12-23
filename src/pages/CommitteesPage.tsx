@@ -1,10 +1,10 @@
 import React, { useEffect, useRef } from 'react';
 import { ArrowRight } from 'lucide-react';
-import { AIPPM_DATA, EventSlug, MUN_DATA } from '../data/eventData';
+import { AIPPM_DATA, EventSlug, IP_DATA, MUN_DATA } from '../data/eventData';
 import { gsap } from '../lib/gsapSetup';
 
 interface CommitteesPageProps {
-  onSelectCommittee: (slug: Extract<EventSlug, 'unhrc' | 'aippm'>) => void;
+  onSelectCommittee: (slug: Extract<EventSlug, 'unhrc' | 'aippm' | 'ip'>) => void;
 }
 
 const COMMITTEE_CARDS = [
@@ -33,6 +33,19 @@ const COMMITTEE_CARDS = [
     image: AIPPM_DATA.heroImage,
     imageAlt: AIPPM_DATA.heroImageAlt,
     ctaLabel: 'EXPLORE AIPPM',
+  },
+  {
+    slug: 'ip' as const,
+    index: 'COMMITTEE 03',
+    scope: 'CONFERENCE MEDIA CORPS',
+    code: 'IP',
+    fullName: 'International Press',
+    description: IP_DATA.intro,
+    metaLabel: 'TRACKS',
+    metaValue: 'Journalists, Photographers & Interviewers',
+    image: IP_DATA.heroImage,
+    imageAlt: IP_DATA.heroImageAlt,
+    ctaLabel: 'EXPLORE IP',
   },
 ];
 
@@ -85,19 +98,19 @@ export const CommitteesPage: React.FC<CommitteesPageProps> = ({
             </h1>
           </div>
 
-          <p className="committees-header-fade max-w-[34ch] text-[clamp(13px,min(1.15vw,2vh),16px)] leading-relaxed text-[#929292]">
-            Two distinct forums operating under the Model United Nations umbrella. Select a committee to view its agenda and register.
+          <p className="committees-header-fade max-w-[36ch] text-[clamp(13px,min(1.15vw,2vh),16px)] leading-relaxed text-[#929292]">
+            Three distinct forums operating under the Model United Nations umbrella. Select a committee to view its agenda and register.
           </p>
         </div>
 
-        {/* Two Architectural Committee Choices */}
-        <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-[clamp(1rem,1.8vw,1.75rem)] min-h-0">
+        {/* Three Architectural Committee Choices */}
+        <div className="flex-1 grid grid-cols-1 md:grid-cols-3 gap-[clamp(1rem,1.6vw,1.6rem)] min-h-0">
           {COMMITTEE_CARDS.map((card) => (
             <button
               key={card.slug}
               type="button"
               onClick={() => onSelectCommittee(card.slug)}
-              className="committee-choice-card group relative flex flex-col justify-between min-h-[280px] md:min-h-0 border border-[#F0EEE9]/18 bg-[#111111] p-[clamp(1.5rem,2.8vw,2.75rem)] text-left overflow-hidden transition-colors duration-300 hover:border-[#852D35] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#852D35]"
+              className="committee-choice-card group relative flex flex-col justify-between min-h-[280px] md:min-h-0 border border-[#F0EEE9]/18 bg-[#111111] p-[clamp(1.25rem,2.1vw,2.25rem)] text-left overflow-hidden transition-colors duration-300 hover:border-[#852D35] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#852D35]"
             >
               {/* Monochrome Architectural Background */}
               <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
@@ -124,14 +137,14 @@ export const CommitteesPage: React.FC<CommitteesPageProps> = ({
 
               {/* Bottom Title, Description & Action */}
               <div className="relative z-10 pt-8">
-                <h2 className="font-hero text-[clamp(2.4rem,min(4vw,7vh),4.75rem)] font-bold leading-[0.92] tracking-[-0.02em] text-[#FAF8F4] [text-shadow:0_4px_24px_rgba(0,0,0,0.9)]">
+                <h2 className="font-hero text-[clamp(2.2rem,min(3.5vw,6.2vh),4.15rem)] font-bold leading-[0.92] tracking-[-0.02em] text-[#FAF8F4] [text-shadow:0_4px_24px_rgba(0,0,0,0.9)]">
                   {card.code}
                 </h2>
-                <p className="mt-1.5 font-serif text-[clamp(1.1rem,min(1.55vw,2.75vh),1.75rem)] text-[#F0EEE9]/90 [text-shadow:0_2px_12px_rgba(0,0,0,0.85)]">
+                <p className="mt-1.5 font-serif text-[clamp(1.05rem,min(1.35vw,2.4vh),1.5rem)] text-[#F0EEE9]/90 [text-shadow:0_2px_12px_rgba(0,0,0,0.85)]">
                   {card.fullName}
                 </p>
 
-                <p className="mt-[clamp(0.75rem,1.4vh,1.15rem)] max-w-[44ch] text-[clamp(13px,min(1.22vw,2.15vh),17px)] leading-[1.55] text-[#BFBDB8] [text-shadow:0_2px_12px_rgba(0,0,0,0.85)]">
+                <p className="mt-[clamp(0.75rem,1.3vh,1.1rem)] max-w-[44ch] text-[clamp(13px,min(1.08vw,1.95vh),15.5px)] leading-[1.55] text-[#BFBDB8] [text-shadow:0_2px_12px_rgba(0,0,0,0.85)]">
                   {card.description}
                 </p>
 

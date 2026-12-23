@@ -229,7 +229,7 @@ export const AippmPage: React.FC<AippmPageProps> = ({
                   onClick={onSwitchCommittee}
                   className="group inline-flex items-center gap-2 border-b border-[#F0EEE9]/25 pb-1 font-mono text-[clamp(11px,min(1.05vw,1.85vh),14px)] tracking-[0.16em] text-[#BFBDB8] transition-colors duration-150 hover:border-[#852D35] hover:text-[#F0EEE9] cursor-pointer whitespace-nowrap shrink-0 [text-shadow:0_2px_10px_rgba(0,0,0,0.9)]"
                 >
-                  <span>COMMITTEE 01: UNHRC</span>
+                  <span>ALL COMMITTEES</span>
                   <ArrowRight className="h-[1em] w-[1em] text-[#852D35] transition-transform duration-150 group-hover:translate-x-1" />
                 </button>
               </div>
@@ -325,7 +325,7 @@ export const AippmPage: React.FC<AippmPageProps> = ({
                   onClick={onSwitchCommittee}
                   className="group inline-flex items-center gap-2 border-b border-[#F0EEE9]/25 pb-1 font-mono text-[clamp(11px,min(1.05vw,1.85vh),14px)] tracking-[0.16em] text-[#BFBDB8] transition-colors duration-150 hover:border-[#852D35] hover:text-[#F0EEE9] cursor-pointer whitespace-nowrap shrink-0"
                 >
-                  <span>EXPLORE UNHRC</span>
+                  <span>ALL COMMITTEES</span>
                   <ArrowRight className="h-[1em] w-[1em] text-[#852D35] transition-transform duration-150 group-hover:translate-x-1" />
                 </button>
               </div>

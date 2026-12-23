@@ -6,7 +6,7 @@
  * clearly marked as editable placeholders.
  */
 
-export type EventSlug = 'overview' | 'committees' | 'unhrc' | 'aippm';
+export type EventSlug = 'overview' | 'committees' | 'unhrc' | 'aippm' | 'ip';
 
 export interface EventDetailField {
   id: string;
@@ -60,7 +60,8 @@ export const SITE_META = {
   parentEventName: 'CGUMUN',
   parentEventShort: 'CGUMUN',
   parentEventDescriptor: 'Annual Collegiate Diplomatic & Parliamentary Conference',
-  editionLabel: '2026 Edition',
+  editionLabel: '2027 Edition',
+  registrationFormUrl: '',
   contactEmail: '[secretariat@college-event.edu — Placeholder]',
   instagramHandle: '[@college.mun — Placeholder]',
 };
@@ -74,8 +75,8 @@ export const MUN_OVERVIEW_DATA = {
   intro:
     'Model United Nations is a collegiate simulation of diplomacy and public policy where delegates step into the roles of international envoys and political leaders—debating critical issues, negotiating alliances, and drafting solutions.',
   heroMeta: {
-    date: '[Event Dates — Placeholder]',
-    venue: '[Campus Auditorium & Seminar Complex — Placeholder]',
+    date: '15 Jan 2027',
+    venue: 'MBA Gallery',
   },
   committees: [
     {
@@ -92,6 +93,13 @@ export const MUN_OVERVIEW_DATA = {
       fullName: 'All India Political Parties Meet',
       summary: 'Indian politics, national policies & legislative solutions.',
     },
+    {
+      slug: 'ip' as EventSlug,
+      index: '03',
+      code: 'IP',
+      fullName: 'International Press',
+      summary: 'Journalism, writing, photography, interviewing & ethical reporting.',
+    },
   ],
 };
 
@@ -107,8 +115,8 @@ export const MUN_DATA = {
   intro:
     'Represent nations in the UNHRC to debate gender equality, child labour, human trafficking, discrimination, free speech, and refugee rights—and propose global human rights solutions.',
   heroMeta: {
-    date: '[Event Dates — Placeholder]',
-    venue: '[Campus Auditorium & Seminar Complex — Placeholder]',
+    date: '15 Jan 2027',
+    venue: 'MBA Gallery',
   },
   about: {
     sectionLabel: '01 / THE INSTITUTION',
@@ -187,16 +195,16 @@ export const MUN_DATA = {
     {
       id: 'mun-date',
       label: 'Date',
-      value: '[Event Dates — Placeholder]',
-      note: 'Multi-day schedule to be published by the Secretariat.',
-      isPlaceholder: true,
+      value: '15 Jan 2027',
+      note: 'Full session schedule to be published by the Secretariat.',
+      isPlaceholder: false,
     },
     {
       id: 'mun-venue',
       label: 'Venue',
-      value: '[Campus Venue & Committee Rooms — Placeholder]',
-      note: 'Main auditorium & assigned academic blocks.',
-      isPlaceholder: true,
+      value: 'MBA Gallery',
+      note: 'Assigned conference and committee hall.',
+      isPlaceholder: false,
     },
     {
       id: 'mun-eligibility',
@@ -243,8 +251,8 @@ export const AIPPM_DATA = {
   intro:
     'Represent Indian political parties and leaders to debate unemployment, education, electoral reforms, women’s reservation, and constitutional issues—questioning policies and proposing solutions for India’s development.',
   heroMeta: {
-    date: '[Event Dates — Placeholder]',
-    venue: '[Main Legislative Hall / Auditorium — Placeholder]',
+    date: '15 Jan 2027',
+    venue: 'MBA Gallery',
   },
   about: {
     sectionLabel: '01 / THE COMMITTEE',
@@ -409,16 +417,16 @@ export const AIPPM_DATA = {
     {
       id: 'aippm-date',
       label: 'Date',
-      value: '[Event Dates — Placeholder]',
+      value: '15 Jan 2027',
       note: 'Full session timetable to be released by the Organizing Committee.',
-      isPlaceholder: true,
+      isPlaceholder: false,
     },
     {
       id: 'aippm-venue',
       label: 'Venue',
-      value: '[Legislative Auditorium / Campus Hall — Placeholder]',
+      value: 'MBA Gallery',
       note: 'Central seating floor and press gallery.',
-      isPlaceholder: true,
+      isPlaceholder: false,
     },
     {
       id: 'aippm-eligibility',
@@ -448,4 +456,28 @@ export const AIPPM_DATA = {
     subtext:
       'Step onto the parliamentary floor to represent an Indian political party or leader, question national policies, and help shape solutions for India’s development.',
   },
+};
+
+export const IP_DATA = {
+  slug: 'ip' as EventSlug,
+  committeeCode: 'IP',
+  committeeLabel: 'COMMITTEE 03',
+  title: 'INTERNATIONAL PRESS',
+  heroImage: '/src/assets/images/ip_press_briefing_hero_1798003249832.jpg',
+  heroImageAlt:
+    'Monochrome editorial photograph of an international press briefing hall with journalists, cameras, and microphones facing a diplomatic podium',
+  intro:
+    'Cover and report the MUN conference proceedings—showcasing journalism, writing, photography, and interviewing skills while promoting responsible and ethical reporting.',
+  heroMeta: {
+    date: '15 Jan 2027',
+    venue: 'MBA Gallery',
+  },
+  tracks: ['Journalists', 'Photographers', 'Interviewers'],
+  pillars: [
+    'Journalism & Reporting',
+    'Editorial Writing',
+    'Conference Photography',
+    'Delegate Interviewing',
+    'Responsible & Ethical Reporting',
+  ],
 };

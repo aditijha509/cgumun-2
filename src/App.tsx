@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
-import { AIPPM_DATA, EventSlug, MUN_DATA, MUN_OVERVIEW_DATA } from './data/eventData';
+import { AIPPM_DATA, EventSlug, IP_DATA, MUN_DATA, MUN_OVERVIEW_DATA } from './data/eventData';
 import { SiteHeader } from './components/SiteHeader';
-import { RegistrationModal } from './components/RegistrationModal';
 import { OverviewPage } from './pages/OverviewPage';
 import { CommitteesPage } from './pages/CommitteesPage';
 import { MunPage } from './pages/MunPage';
 import { AippmPage } from './pages/AippmPage';
+import { IpPage } from './pages/IpPage';
 
 function resolveInitialPage(): EventSlug {
   if (typeof window === 'undefined') return 'overview';
@@ -20,13 +20,14 @@ function resolveInitialPage(): EventSlug {
   if (path.includes('unhrc') || hash.includes('unhrc')) {
     return 'unhrc';
   }
+  if (path === '/ip' || path.endsWith('/ip') || hash === '#ip') {
+    return 'ip';
+  }
   return 'overview';
 }
 
 export default function App() {
   const [activePage, setActivePage] = useState<EventSlug>(resolveInitialPage);
-  const [registerOpen, setRegisterOpen] = useState(false);
-  const [preselectedOption, setPreselectedOption] = useState('');
 
   useEffect(() => {
     const syncFromUrl = () => {
@@ -46,6 +47,7 @@ export default function App() {
         MUN_OVERVIEW_DATA.heroImage,
         MUN_DATA.heroImage,
         AIPPM_DATA.heroImage,
+        IP_DATA.heroImage,
       ].forEach((src) => {
         const img = new Image();
         img.src = src;
@@ -61,8 +63,10 @@ export default function App() {
       document.title = 'UNHRC — Model United Nations';
     } else if (activePage === 'aippm') {
       document.title = 'AIPPM — Model United Nations';
+    } else if (activePage === 'ip') {
+      document.title = 'International Press — Model United Nations';
     } else {
-      document.title = 'Model United Nations — UNHRC & AIPPM';
+      document.title = 'Model United Nations — UNHRC, AIPPM & IP';
     }
   }, [activePage]);
 
@@ -77,9 +81,8 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleOpenRegister = (option?: string) => {
-    setPreselectedOption(option ?? '');
-    setRegisterOpen(true);
+  const handleOpenRegister = () => {
+    // Google Form redirect link will be connected here later
   };
 
   return (
@@ -108,22 +111,20 @@ export default function App() {
         ) : activePage === 'unhrc' ? (
           <MunPage
             onOpenRegister={handleOpenRegister}
-            onSwitchCommittee={() => handleNavigatePage('aippm')}
+            onSwitchCommittee={() => handleNavigatePage('committees')}
           />
-        ) : (
+        ) : activePage === 'aippm' ? (
           <AippmPage
             onOpenRegister={handleOpenRegister}
-            onSwitchCommittee={() => handleNavigatePage('unhrc')}
+            onSwitchCommittee={() => handleNavigatePage('committees')}
+          />
+        ) : (
+          <IpPage
+            onOpenRegister={handleOpenRegister}
+            onSwitchCommittee={() => handleNavigatePage('committees')}
           />
         )}
       </div>
-
-      <RegistrationModal
-        isOpen={registerOpen}
-        initialEvent={activePage}
-        preselectedOption={preselectedOption}
-        onClose={() => setRegisterOpen(false)}
-      />
     </div>
   );
 }
