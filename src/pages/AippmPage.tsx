@@ -1,16 +1,19 @@
 import React, { useEffect, useRef } from 'react';
 import { ArrowDown, ArrowRight } from 'lucide-react';
-import { AIPPM_DATA } from '../data/eventData';
+import { AIPPM_DATA, EventSlug } from '../data/eventData';
 import { gsap } from '../lib/gsapSetup';
+import { SiteFooter } from '../components/SiteFooter';
 
 interface AippmPageProps {
   onOpenRegister: (preselectedRole?: string) => void;
   onSwitchCommittee: () => void;
+  onNavigatePage: (slug: EventSlug) => void;
 }
 
 export const AippmPage: React.FC<AippmPageProps> = ({
   onOpenRegister,
   onSwitchCommittee,
+  onNavigatePage,
 }) => {
   const mainRef = useRef<HTMLElement | null>(null);
 
@@ -376,6 +379,8 @@ export const AippmPage: React.FC<AippmPageProps> = ({
           </div>
         </div>
       </section>
+
+      <SiteFooter onNavigatePage={onNavigatePage} />
     </main>
   );
 };

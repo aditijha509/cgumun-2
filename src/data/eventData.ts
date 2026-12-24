@@ -6,7 +6,7 @@
  * clearly marked as editable placeholders.
  */
 
-export type EventSlug = 'overview' | 'committees' | 'unhrc' | 'aippm' | 'ip';
+export type EventSlug = 'overview' | 'committees' | 'unhrc' | 'aippm' | 'ip' | 'contact';
 
 export interface EventDetailField {
   id: string;
@@ -62,6 +62,7 @@ export const SITE_META = {
   parentEventDescriptor: 'Annual Collegiate Diplomatic & Parliamentary Conference',
   editionLabel: '2027 Edition',
   registrationFormUrl: '',
+  contactRecipientEmail: '',
   contactEmail: '[secretariat@college-event.edu — Placeholder]',
   instagramHandle: '[@college.mun — Placeholder]',
 };
@@ -99,6 +100,61 @@ export const MUN_OVERVIEW_DATA = {
       code: 'IP',
       fullName: 'International Press',
       summary: 'Journalism, writing, photography, interviewing & ethical reporting.',
+    },
+  ],
+  pillarImage: '/src/assets/images/mun_committee_council_1797614560534.jpg',
+  pillarImageAlt:
+    'Monochrome architectural photograph of a circular diplomatic council chamber illuminated from above',
+  pillars: [
+    {
+      slug: 'unhrc' as EventSlug,
+      index: '01',
+      title: 'Diplomatic Representation',
+      committeeTag: 'UNHRC · INTERNATIONAL',
+      description:
+        'Step into sovereign mandates on the international floor—articulating country policy, negotiating coalitions, and drafting resolutions on global human rights.',
+    },
+    {
+      slug: 'aippm' as EventSlug,
+      index: '02',
+      title: 'Parliamentary Policy Debate',
+      committeeTag: 'AIPPM · NATIONAL',
+      description:
+        'Represent Indian political parties and national leaders—questioning government policies, defending ideologies, and proposing solutions for India’s development.',
+    },
+    {
+      slug: 'ip' as EventSlug,
+      index: '03',
+      title: 'Ethical Press Reporting',
+      committeeTag: 'IP · CONFERENCE PRESS',
+      description:
+        'Chronicle committee proceedings across journalism, photography, and live delegate interviews while upholding accuracy and editorial integrity.',
+    },
+  ],
+  schedule: [
+    {
+      phase: '01',
+      window: 'Morning Session',
+      title: 'Delegate Check-In & Opening Briefing',
+      detail: 'Credential verification, committee room allocation, and Secretariat address at MBA Gallery.',
+    },
+    {
+      phase: '02',
+      window: 'Forenoon',
+      title: 'Committee Sessions I & Policy Statements',
+      detail: 'Formal roll call, agenda setting, opening speeches, and initial press dispatches.',
+    },
+    {
+      phase: '03',
+      window: 'Afternoon',
+      title: 'Moderated Caucuses & Question Hour',
+      detail: 'Structured negotiations, cross-party questioning, live interviews, and working paper drafting.',
+    },
+    {
+      phase: '04',
+      window: 'Evening',
+      title: 'Resolutions, Press Review & Valedictory',
+      detail: 'Final voting, conference press chronicle release, and closing ceremony at MBA Gallery.',
     },
   ],
 };
@@ -473,6 +529,32 @@ export const IP_DATA = {
     venue: 'MBA Gallery',
   },
   tracks: ['Journalists', 'Photographers', 'Interviewers'],
+  trackDetails: [
+    {
+      index: '01',
+      title: 'Journalists',
+      scope: 'Reporting & Editorial Writing',
+      description:
+        'Observe formal sessions in UNHRC and AIPPM, synthesize policy arguments, and file accurate written dispatches and analytical articles.',
+      deliverables: 'Committee reports · Opinion columns · Conference newsletter',
+    },
+    {
+      index: '02',
+      title: 'Photographers',
+      scope: 'Documentary Photojournalism',
+      description:
+        'Capture decisive diplomatic exchanges, parliamentary debates, and behind-the-scenes caucus moments through disciplined visual storytelling.',
+      deliverables: 'Floor coverage · Editorial portraits · Visual archive',
+    },
+    {
+      index: '03',
+      title: 'Interviewers',
+      scope: 'Press Briefings & Questioning',
+      description:
+        'Conduct one-on-one interviews with delegates and political leaders, pressuring inconsistencies and spotlighting key committee developments.',
+      deliverables: 'Press conferences · Delegate Q&As · Policy spotlights',
+    },
+  ],
   pillars: [
     'Journalism & Reporting',
     'Editorial Writing',
@@ -480,4 +562,11 @@ export const IP_DATA = {
     'Delegate Interviewing',
     'Responsible & Ethical Reporting',
   ],
+};
+
+export const CONTACT_DATA = {
+  eyebrow: 'CGUMUN · CONTACT US',
+  title: 'HAVE A DOUBT?',
+  intro:
+    'Share your email and explain your doubt below—our Secretariat will get back to you.',
 };

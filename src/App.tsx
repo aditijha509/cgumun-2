@@ -6,11 +6,15 @@ import { CommitteesPage } from './pages/CommitteesPage';
 import { MunPage } from './pages/MunPage';
 import { AippmPage } from './pages/AippmPage';
 import { IpPage } from './pages/IpPage';
+import { ContactPage } from './pages/ContactPage';
 
 function resolveInitialPage(): EventSlug {
   if (typeof window === 'undefined') return 'overview';
   const path = window.location.pathname.toLowerCase();
   const hash = window.location.hash.toLowerCase();
+  if (path.includes('contact') || hash.includes('contact')) {
+    return 'contact';
+  }
   if (path.includes('committees') || hash.includes('committees')) {
     return 'committees';
   }
@@ -45,6 +49,7 @@ export default function App() {
     const preloadTimer = window.setTimeout(() => {
       [
         MUN_OVERVIEW_DATA.heroImage,
+        MUN_OVERVIEW_DATA.pillarImage,
         MUN_DATA.heroImage,
         AIPPM_DATA.heroImage,
         IP_DATA.heroImage,
@@ -65,6 +70,8 @@ export default function App() {
       document.title = 'AIPPM — Model United Nations';
     } else if (activePage === 'ip') {
       document.title = 'International Press — Model United Nations';
+    } else if (activePage === 'contact') {
+      document.title = 'Contact Us — Model United Nations';
     } else {
       document.title = 'Model United Nations — UNHRC, AIPPM & IP';
     }
@@ -86,13 +93,7 @@ export default function App() {
   };
 
   return (
-    <div
-      className={`min-h-svh flex flex-col bg-[#090909] text-[#F0EEE9] ${
-        activePage === 'overview' || activePage === 'committees'
-          ? 'md:h-svh md:overflow-hidden'
-          : ''
-      }`}
-    >
+    <div className="min-h-svh flex flex-col bg-[#090909] text-[#F0EEE9]">
       <SiteHeader
         activePage={activePage}
         onNavigatePage={handleNavigatePage}
@@ -112,17 +113,22 @@ export default function App() {
           <MunPage
             onOpenRegister={handleOpenRegister}
             onSwitchCommittee={() => handleNavigatePage('committees')}
+            onNavigatePage={handleNavigatePage}
           />
         ) : activePage === 'aippm' ? (
           <AippmPage
             onOpenRegister={handleOpenRegister}
             onSwitchCommittee={() => handleNavigatePage('committees')}
+            onNavigatePage={handleNavigatePage}
           />
-        ) : (
+        ) : activePage === 'ip' ? (
           <IpPage
             onOpenRegister={handleOpenRegister}
             onSwitchCommittee={() => handleNavigatePage('committees')}
+            onNavigatePage={handleNavigatePage}
           />
+        ) : (
+          <ContactPage onNavigatePage={handleNavigatePage} />
         )}
       </div>
     </div>

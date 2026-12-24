@@ -1,16 +1,19 @@
 import React, { useEffect, useRef } from 'react';
 import { ArrowDown, ArrowRight } from 'lucide-react';
-import { MUN_DATA } from '../data/eventData';
+import { EventSlug, MUN_DATA } from '../data/eventData';
 import { gsap } from '../lib/gsapSetup';
+import { SiteFooter } from '../components/SiteFooter';
 
 interface MunPageProps {
   onOpenRegister: (preselectedCommittee?: string) => void;
   onSwitchCommittee: () => void;
+  onNavigatePage: (slug: EventSlug) => void;
 }
 
 export const MunPage: React.FC<MunPageProps> = ({
   onOpenRegister,
   onSwitchCommittee,
+  onNavigatePage,
 }) => {
   const mainRef = useRef<HTMLElement | null>(null);
   const titleLines = ['UNITED NATIONS', 'HUMAN RIGHTS', 'COUNCIL'];
@@ -306,6 +309,8 @@ export const MunPage: React.FC<MunPageProps> = ({
           </div>
         </div>
       </section>
+
+      <SiteFooter onNavigatePage={onNavigatePage} />
     </main>
   );
 };

@@ -126,39 +126,39 @@ export const CommitteesPage: React.FC<CommitteesPageProps> = ({
               </div>
 
               {/* Top Metadata Row */}
-              <div className="relative z-10 flex items-center justify-between gap-4 border-b border-[#F0EEE9]/15 pb-3.5">
-                <span className="font-mono text-[clamp(10px,min(1vw,1.75vh),13px)] tracking-[0.2em] text-[#852D35] font-bold">
+              <div className="relative z-10 flex items-center justify-between gap-4 border-b border-[#F0EEE9]/15 pb-3">
+                <span className="font-mono text-[clamp(10px,min(0.95vw,1.65vh),12px)] tracking-[0.2em] text-[#852D35] font-bold">
                   {card.index}
                 </span>
-                <span className="font-mono text-[clamp(9px,min(0.92vw,1.6vh),12px)] tracking-[0.18em] text-[#BFBDB8]/80">
+                <span className="font-mono text-[clamp(9px,min(0.88vw,1.5vh),11.5px)] tracking-[0.16em] text-[#BFBDB8]/80 text-right">
                   {card.scope}
                 </span>
               </div>
 
               {/* Bottom Title, Description & Action */}
-              <div className="relative z-10 pt-8">
-                <h2 className="font-hero text-[clamp(2.2rem,min(3.5vw,6.2vh),4.15rem)] font-bold leading-[0.92] tracking-[-0.02em] text-[#FAF8F4] [text-shadow:0_4px_24px_rgba(0,0,0,0.9)]">
+              <div className="relative z-10 pt-5">
+                <h2 className="font-hero text-[clamp(2.1rem,min(3.3vw,5.8vh),3.9rem)] font-bold leading-[0.92] tracking-[-0.02em] text-[#FAF8F4] [text-shadow:0_4px_24px_rgba(0,0,0,0.9)]">
                   {card.code}
                 </h2>
-                <p className="mt-1.5 font-serif text-[clamp(1.05rem,min(1.35vw,2.4vh),1.5rem)] text-[#F0EEE9]/90 [text-shadow:0_2px_12px_rgba(0,0,0,0.85)]">
+                <p className="mt-1 font-serif text-[clamp(1rem,min(1.28vw,2.2vh),1.4rem)] text-[#F0EEE9]/90 [text-shadow:0_2px_12px_rgba(0,0,0,0.85)]">
                   {card.fullName}
                 </p>
 
-                <p className="mt-[clamp(0.75rem,1.3vh,1.1rem)] max-w-[44ch] text-[clamp(13px,min(1.08vw,1.95vh),15.5px)] leading-[1.55] text-[#BFBDB8] [text-shadow:0_2px_12px_rgba(0,0,0,0.85)]">
+                <p className="mt-[clamp(0.6rem,1.1vh,0.95rem)] max-w-[44ch] text-[clamp(12.5px,min(1vw,1.8vh),14.5px)] leading-[1.5] text-[#BFBDB8] [text-shadow:0_2px_12px_rgba(0,0,0,0.85)]">
                   {card.description}
                 </p>
 
-                <div className="mt-[clamp(1.1rem,2.2vh,1.75rem)] flex items-end justify-between gap-4 border-t border-[#F0EEE9]/15 pt-[clamp(0.85rem,1.5vh,1.25rem)]">
+                <div className="mt-[clamp(0.9rem,1.7vh,1.4rem)] flex items-end justify-between gap-4 border-t border-[#F0EEE9]/15 pt-[clamp(0.75rem,1.3vh,1.1rem)]">
                   <div>
-                    <span className="block font-mono text-[clamp(9px,min(0.85vw,1.5vh),11px)] tracking-[0.2em] text-[#F0EEE9]/55">
+                    <span className="block font-mono text-[clamp(9px,min(0.82vw,1.4vh),11px)] tracking-[0.2em] text-[#F0EEE9]/55">
                       {card.metaLabel}
                     </span>
-                    <span className="mt-0.5 block font-serif text-[clamp(14px,min(1.25vw,2.2vh),18px)] text-[#F0EEE9]/85">
+                    <span className="mt-0.5 block font-serif text-[clamp(13.5px,min(1.18vw,2vh),17px)] text-[#F0EEE9]/85">
                       {card.metaValue}
                     </span>
                   </div>
 
-                  <span className="inline-flex items-center gap-2.5 border border-[#F0EEE9]/45 bg-[#090909]/60 px-[clamp(1rem,1.5vw,1.5rem)] py-[clamp(0.55rem,0.95vh,0.85rem)] font-mono text-[clamp(10px,min(1vw,1.75vh),13px)] tracking-[0.16em] text-[#F0EEE9] transition-all duration-200 group-hover:border-[#852D35] group-hover:bg-[#852D35] whitespace-nowrap shrink-0">
+                  <span className="inline-flex items-center gap-2 border border-[#F0EEE9]/45 bg-[#090909]/60 px-[clamp(0.9rem,1.35vw,1.35rem)] py-[clamp(0.5rem,0.9vh,0.8rem)] font-mono text-[clamp(10px,min(0.95vw,1.65vh),12.5px)] tracking-[0.15em] text-[#F0EEE9] transition-all duration-200 group-hover:border-[#852D35] group-hover:bg-[#852D35] whitespace-nowrap shrink-0">
                     <span>{card.ctaLabel}</span>
                     <ArrowRight className="h-[1em] w-[1em] transition-transform duration-200 group-hover:translate-x-1" />
                   </span>

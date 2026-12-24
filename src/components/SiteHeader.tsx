@@ -132,6 +132,25 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({
               />
             )}
           </button>
+
+          <button
+            type="button"
+            onClick={() => handlePageSwitch('contact')}
+            aria-current={activePage === 'contact' ? 'page' : undefined}
+            className={`relative flex h-full items-center py-1 whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#F0EEE9] ${
+              activePage === 'contact'
+                ? 'text-[#F0EEE9] font-medium'
+                : 'text-[#929292] hover:text-[#F0EEE9]'
+            }`}
+          >
+            CONTACT
+            {activePage === 'contact' && (
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-0 bottom-0 h-[2px] bg-[#852D35]"
+              />
+            )}
+          </button>
         </nav>
 
         {/* Mobile Drawer Toggle */}
@@ -207,6 +226,17 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({
               }`}
             >
               03 · IP (International Press)
+            </button>
+            <button
+              type="button"
+              onClick={() => handlePageSwitch('contact')}
+              className={`text-left font-serif text-xl tracking-wide cursor-pointer ${
+                activePage === 'contact'
+                  ? 'text-[#F0EEE9] underline underline-offset-8 decoration-[#852D35]'
+                  : 'text-[#929292]'
+              }`}
+            >
+              Contact Us
             </button>
           </div>
         </div>

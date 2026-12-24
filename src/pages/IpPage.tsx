@@ -1,16 +1,19 @@
 import React, { useEffect, useRef } from 'react';
 import { ArrowDown, ArrowRight } from 'lucide-react';
-import { IP_DATA } from '../data/eventData';
+import { EventSlug, IP_DATA } from '../data/eventData';
 import { gsap } from '../lib/gsapSetup';
+import { SiteFooter } from '../components/SiteFooter';
 
 interface IpPageProps {
   onOpenRegister: (preselectedTrack?: string) => void;
   onSwitchCommittee: () => void;
+  onNavigatePage: (slug: EventSlug) => void;
 }
 
 export const IpPage: React.FC<IpPageProps> = ({
   onOpenRegister,
   onSwitchCommittee,
+  onNavigatePage,
 }) => {
   const mainRef = useRef<HTMLElement | null>(null);
   const titleLines = ['INTERNATIONAL', 'PRESS'];
@@ -306,6 +309,8 @@ export const IpPage: React.FC<IpPageProps> = ({
           </div>
         </div>
       </section>
+
+      <SiteFooter onNavigatePage={onNavigatePage} />
     </main>
   );
 };
