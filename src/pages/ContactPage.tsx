@@ -1,6 +1,7 @@
+import { formsEnabled, submitForm } from '../lib/web3forms';
 import React, { useState } from 'react';
 import { ArrowRight, Check } from 'lucide-react';
-import { CONTACT_DATA, EventSlug, SITE_META } from '../data/eventData';
+import { CONTACT_DATA, EventSlug } from '../data/eventData';
 import { SiteFooter } from '../components/SiteFooter';
 
 interface ContactPageProps {
@@ -15,10 +16,13 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigatePage }) => {
   const [submitting, setSubmitting] = useState(false);
   const [sent, setSent] = useState(false);
 
-  const recipientEmail = SITE_META.contactRecipientEmail.trim();
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (submitting) return;
+    if (!formsEnabled) {
+      setError('The contact form is temporarily unavailable. Please try again later.');
+      return;
+    }
     const trimmedEmail = email.trim();
     const trimmedDoubt = doubt.trim();
     const trimmedExplanation = explanation.trim();
@@ -40,28 +44,12 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigatePage }) => {
     setSubmitting(true);
 
     try {
-      if (recipientEmail) {
-        const res = await fetch(
-          `https://formsubmit.co/ajax/${encodeURIComponent(recipientEmail)}`,
-          {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              Accept: 'application/json',
-            },
-            body: JSON.stringify({
-              email: trimmedEmail,
-              _replyto: trimmedEmail,
-              _subject: `CGUMUN Doubt: ${trimmedDoubt}`,
-              doubt: trimmedDoubt,
-              message: trimmedExplanation,
-            }),
-          }
-        );
-        if (!res.ok) {
-          throw new Error('Unable to send right now.');
-        }
-      }
+      const body = new FormData();
+      body.set('email', trimmedEmail);
+      body.set('subject', 'CGUMUN enquiry');
+      body.set('doubt', trimmedDoubt);
+      body.set('message', trimmedExplanation);
+      await submitForm(body);
       setSent(true);
     } catch {
       setError('Could not send your message right now. Please try again.');
@@ -115,12 +103,10 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigatePage }) => {
                     </div>
                     <div>
                       <h2 className="font-serif text-2xl sm:text-3xl text-[#FAF8F4]">
-                        {recipientEmail ? 'Doubt Sent' : 'Ready to Connect Inbox'}
+                        Doubt Sent
                       </h2>
                       <p className="mt-2 text-sm leading-relaxed text-[#BFBDB8]">
-                        {recipientEmail
-                          ? 'Your doubt has been sent to our inbox. We will reply to your email shortly.'
-                          : 'Your message is validated and ready. Once the destination email address is added, submissions go straight into that inbox.'}
+                        Your doubt has been sent. We will reply by email.
                       </p>
                     </div>
                   </div>

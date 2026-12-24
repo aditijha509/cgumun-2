@@ -62,7 +62,6 @@ export const SITE_META = {
   parentEventDescriptor: 'Annual Collegiate Diplomatic & Parliamentary Conference',
   editionLabel: '2027 Edition',
   registrationFormUrl: '',
-  contactRecipientEmail: '',
   contactEmail: '[secretariat@college-event.edu — Placeholder]',
   instagramHandle: '[@college.mun — Placeholder]',
 };
