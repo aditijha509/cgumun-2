@@ -1,3 +1,4 @@
+import { RegistrationDialog } from './components/RegistrationDialog';
 import { useEffect, useState } from 'react';
 import { AIPPM_DATA, EventSlug, IP_DATA, MUN_DATA, MUN_OVERVIEW_DATA } from './data/eventData';
 import { SiteHeader } from './components/SiteHeader';
@@ -88,12 +89,16 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const [registering, setRegistering] = useState(false);
   const handleOpenRegister = () => {
-    // Google Form redirect link will be connected here later
+    setRegistering(true);
   };
 
   return (
     <div className="min-h-svh flex flex-col bg-[#090909] text-[#F0EEE9]">
+      {registering && (
+        <RegistrationDialog committee={activePage.toUpperCase()} onClose={() => setRegistering(false)} />
+      )}
       <SiteHeader
         activePage={activePage}
         onNavigatePage={handleNavigatePage}
