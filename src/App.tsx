@@ -8,6 +8,7 @@ import { MunPage } from './pages/MunPage';
 import { AippmPage } from './pages/AippmPage';
 import { IpPage } from './pages/IpPage';
 import { ContactPage } from './pages/ContactPage';
+import { Analytics } from '@vercel/analytics/react';
 
 function resolveInitialPage(): EventSlug {
   if (typeof window === 'undefined') return 'overview';
@@ -103,6 +104,7 @@ export default function App() {
         activePage={activePage}
         onNavigatePage={handleNavigatePage}
       />
+      <Analytics />
 
       <div key={activePage} className="flex-1 flex flex-col min-h-0">
         {activePage === 'overview' ? (
