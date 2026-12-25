@@ -209,8 +209,6 @@ export const AippmPage: React.FC<AippmPageProps> = ({
               <div className="aippm-hero-fade mt-[clamp(1.4rem,3.1vh,2.5rem)] flex flex-wrap items-center gap-x-[clamp(1.5rem,2.4vw,2.75rem)] gap-y-4">
                 <a
                   href={REGISTRATION_FORMS.AIPPM}
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className="group inline-flex items-center gap-[clamp(0.85rem,1.15vw,1.35rem)] border border-[#F0EEE9] bg-[#F0EEE9] px-[clamp(1.85rem,min(2.9vw,5.2vh),3.5rem)] py-[clamp(0.95rem,min(1.55vw,2.75vh),1.75rem)] font-mono text-[clamp(0.8rem,min(1.22vw,2.15vh),1.25rem)] font-medium tracking-[0.15em] text-[#090909] transition-colors duration-150 hover:bg-[#852D35] hover:border-[#852D35] hover:text-[#F0EEE9] cursor-pointer whitespace-nowrap shrink-0"
                 >
                   <span>REGISTER NOW</span>
@@ -315,8 +313,6 @@ export const AippmPage: React.FC<AippmPageProps> = ({
               <div className="mt-[clamp(1.6rem,3.4vh,2.75rem)] flex flex-wrap items-center gap-x-[clamp(1.5rem,2.4vw,2.75rem)] gap-y-4">
                 <a
                   href={REGISTRATION_FORMS.AIPPM}
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className="group inline-flex items-center gap-[clamp(0.85rem,1.15vw,1.35rem)] border border-[#F0EEE9] bg-[#F0EEE9] px-[clamp(1.65rem,min(2.6vw,4.6vh),3.1rem)] py-[clamp(0.9rem,min(1.45vw,2.55vh),1.6rem)] font-mono text-[clamp(0.78rem,min(1.15vw,2vh),1.15rem)] font-medium tracking-[0.15em] text-[#090909] transition-colors duration-150 hover:bg-[#852D35] hover:border-[#852D35] hover:text-[#F0EEE9] cursor-pointer whitespace-nowrap shrink-0"
                 >
                   <span>REGISTER FOR AIPPM</span>

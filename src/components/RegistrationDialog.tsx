@@ -16,12 +16,12 @@ export function RegistrationDialog({ onClose }: { onClose: () => void }) {
         <button type="button" onClick={() => dialog.current?.close()}
           aria-label="Close registration" className="px-2 text-2xl">×</button>
       </div>
-      <p>Choose a committee to open its Google Form in a new tab.</p>
+      <p>Choose a committee to open its Google Form.</p>
       <div className="mt-5 grid gap-3">
         {Object.entries(REGISTRATION_FORMS).map(([name, url]) => (
-          <a key={name} href={url} target="_blank" rel="noopener noreferrer"
+          <a key={name} href={url}
             className="bg-oxblood p-3 text-center font-mono hover:underline">
-            {name} ↗
+            {name} →
           </a>
         ))}
       </div>
