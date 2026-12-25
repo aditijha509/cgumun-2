@@ -212,7 +212,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
 
             <div className="md:col-span-5 md:col-start-8">
               <p className="max-w-[38em] text-[clamp(0.9rem,1.12vw,1.12rem)] leading-[1.65] text-[#BFBDB8]">
-                Built for delegates who want rigorous debate across international law, Indian parliamentary politics, and responsible conference journalism—all converging at MBA Gallery on 15 &amp; 16 Jan 2027.
+                Built for delegates who want rigorous debate across international law, Indian parliamentary politics, and responsible conference journalism.
               </p>
             </div>
           </div>
@@ -263,29 +263,29 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
                 </p>
               </div>
 
-              <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 divide-[#F0EEE9]/12">
+              <div className="flex-1 grid grid-cols-2">
                 {MUN_OVERVIEW_DATA.highlights.map((item, idx) => (
                   <div
                     key={item.index}
-                    className={`flex flex-col justify-between p-6 sm:p-7 ${
-                      idx % 2 === 1 ? 'sm:border-l sm:border-[#F0EEE9]/12' : ''
-                    } ${idx >= 2 ? 'sm:border-t sm:border-[#F0EEE9]/12' : ''}`}
+                    className={`flex flex-col justify-between p-4 sm:p-7 ${
+                      idx % 2 === 1 ? 'border-l border-[#F0EEE9]/12' : ''
+                    } ${idx >= 2 ? 'border-t border-[#F0EEE9]/12' : ''}`}
                   >
                     <div>
-                      <div className="flex items-center justify-between gap-3">
-                        <span className="font-hero text-2xl font-bold leading-none text-[#852D35] tabular-nums">
+                      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 sm:gap-3">
+                        <span className="font-hero text-xl sm:text-2xl font-bold leading-none text-[#852D35] tabular-nums">
                           {item.index}
                         </span>
-                        <span className="font-mono text-[10px] tracking-[0.18em] text-[#929292] text-right">
+                        <span className="font-mono text-[8.5px] sm:text-[10px] leading-snug tracking-[0.12em] sm:tracking-[0.18em] text-[#929292] sm:text-right">
                           {item.label}
                         </span>
                       </div>
-                      <h3 className="mt-4 font-serif text-xl sm:text-2xl font-semibold text-[#FAF8F4]">
+                      <h3 className="mt-2.5 sm:mt-4 font-serif text-[1.05rem] sm:text-2xl font-semibold leading-tight sm:leading-normal text-[#FAF8F4]">
                         {item.title}
                       </h3>
                     </div>
 
-                    <p className="mt-3 text-sm leading-relaxed text-[#BFBDB8]">
+                    <p className="mt-2 sm:mt-3 text-[12px] sm:text-sm leading-snug sm:leading-relaxed text-[#BFBDB8]">
                       {item.description}
                     </p>
                   </div>
