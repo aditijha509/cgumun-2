@@ -98,7 +98,7 @@ export default function App() {
   return (
     <div className="min-h-svh flex flex-col bg-[#090909] text-[#F0EEE9]">
       {registering && (
-        <RegistrationDialog committee={activePage.toUpperCase()} onClose={() => setRegistering(false)} />
+        <RegistrationDialog onClose={() => setRegistering(false)} />
       )}
       <SiteHeader
         activePage={activePage}
@@ -118,19 +118,16 @@ export default function App() {
           />
         ) : activePage === 'unhrc' ? (
           <MunPage
-            onOpenRegister={handleOpenRegister}
             onSwitchCommittee={() => handleNavigatePage('committees')}
             onNavigatePage={handleNavigatePage}
           />
         ) : activePage === 'aippm' ? (
           <AippmPage
-            onOpenRegister={handleOpenRegister}
             onSwitchCommittee={() => handleNavigatePage('committees')}
             onNavigatePage={handleNavigatePage}
           />
         ) : activePage === 'ip' ? (
           <IpPage
-            onOpenRegister={handleOpenRegister}
             onSwitchCommittee={() => handleNavigatePage('committees')}
             onNavigatePage={handleNavigatePage}
           />
