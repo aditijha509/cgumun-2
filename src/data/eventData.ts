@@ -61,9 +61,14 @@ export const SITE_META = {
   parentEventShort: 'CGUMUN',
   parentEventDescriptor: 'Annual Collegiate Diplomatic & Parliamentary Conference',
   editionLabel: '2027 Edition',
-  registrationFormUrl: '',
   contactEmail: '[secretariat@college-event.edu — Placeholder]',
   instagramHandle: '[@college.mun — Placeholder]',
+};
+
+export const REGISTRATION_FORMS = {
+  UNHRC: 'https://forms.gle/HKL9d6uZ1cy4dvT96',
+  AIPPM: 'https://forms.gle/eD4EyDCzo2s3gxfm6',
+  IP: 'https://forms.gle/SRDS3NuYBU9Z1qQ18',
 };
 
 export const MUN_OVERVIEW_DATA = {
