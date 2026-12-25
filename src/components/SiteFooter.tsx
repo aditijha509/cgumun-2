@@ -33,7 +33,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ onNavigatePage }) => {
               Model United Nations conference bringing together global human rights diplomacy, Indian parliamentary debate, and ethical press reporting.
             </p>
             <p className="mt-4 font-mono text-xs tracking-[0.16em] text-[#BFBDB8]">
-              15 JAN 2027 · MBA GALLERY
+              15 & 16 JAN 2027 · MBA GALLERY
             </p>
           </div>
 

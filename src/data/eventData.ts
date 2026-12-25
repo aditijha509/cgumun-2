@@ -80,7 +80,7 @@ export const MUN_OVERVIEW_DATA = {
   intro:
     'Model United Nations is a collegiate simulation of diplomacy and public policy where delegates step into the roles of international envoys and political leaders—debating critical issues, negotiating alliances, and drafting solutions.',
   heroMeta: {
-    date: '15 Jan 2027',
+    date: '15 & 16 Jan 2027',
     venue: 'MBA Gallery',
   },
   committees: [
@@ -175,7 +175,7 @@ export const MUN_DATA = {
   intro:
     'Represent nations in the UNHRC to debate gender equality, child labour, human trafficking, discrimination, free speech, and refugee rights—and propose global human rights solutions.',
   heroMeta: {
-    date: '15 Jan 2027',
+    date: '15 & 16 Jan 2027',
     venue: 'MBA Gallery',
   },
   about: {
@@ -255,7 +255,7 @@ export const MUN_DATA = {
     {
       id: 'mun-date',
       label: 'Date',
-      value: '15 Jan 2027',
+      value: '15 & 16 Jan 2027',
       note: 'Full session schedule to be published by the Secretariat.',
       isPlaceholder: false,
     },
@@ -311,7 +311,7 @@ export const AIPPM_DATA = {
   intro:
     'Represent Indian political parties and leaders to debate unemployment, education, electoral reforms, women’s reservation, and constitutional issues—questioning policies and proposing solutions for India’s development.',
   heroMeta: {
-    date: '15 Jan 2027',
+    date: '15 & 16 Jan 2027',
     venue: 'MBA Gallery',
   },
   about: {
@@ -477,7 +477,7 @@ export const AIPPM_DATA = {
     {
       id: 'aippm-date',
       label: 'Date',
-      value: '15 Jan 2027',
+      value: '15 & 16 Jan 2027',
       note: 'Full session timetable to be released by the Organizing Committee.',
       isPlaceholder: false,
     },
@@ -529,7 +529,7 @@ export const IP_DATA = {
   intro:
     'Cover and report the MUN conference proceedings—showcasing journalism, writing, photography, and interviewing skills while promoting responsible and ethical reporting.',
   heroMeta: {
-    date: '15 Jan 2027',
+    date: '15 & 16 Jan 2027',
     venue: 'MBA Gallery',
   },
   tracks: ['Journalists', 'Photographers', 'Interviewers'],

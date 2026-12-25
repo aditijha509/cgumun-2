@@ -89,7 +89,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigatePage }) => {
               </p>
 
               <p className="mt-8 font-mono text-xs tracking-[0.16em] text-[#929292]">
-                15 JAN 2027 · MBA GALLERY
+                15 & 16 JAN 2027 · MBA GALLERY
               </p>
             </div>
 
