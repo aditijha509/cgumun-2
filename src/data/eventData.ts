@@ -109,30 +109,34 @@ export const MUN_OVERVIEW_DATA = {
   pillarImage: '/src/assets/images/mun_committee_council_1797614560534.jpg',
   pillarImageAlt:
     'Monochrome architectural photograph of a circular diplomatic council chamber illuminated from above',
-  pillars: [
+  highlights: [
     {
-      slug: 'unhrc' as EventSlug,
       index: '01',
-      title: 'Diplomatic Representation',
-      committeeTag: 'UNHRC · INTERNATIONAL',
+      label: 'DURATION · 15 & 16 JAN 2027',
+      title: 'Two Full Days',
       description:
-        'Step into sovereign mandates on the international floor—articulating country policy, negotiating coalitions, and drafting resolutions on global human rights.',
+        'From opening briefings and formal roll call to moderated caucuses, resolution voting, and the closing valedictory at MBA Gallery.',
     },
     {
-      slug: 'aippm' as EventSlug,
       index: '02',
-      title: 'Parliamentary Policy Debate',
-      committeeTag: 'AIPPM · NATIONAL',
+      label: 'CONFERENCE FORMAT',
+      title: 'Three Distinct Forums',
       description:
-        'Represent Indian political parties and national leaders—questioning government policies, defending ideologies, and proposing solutions for India’s development.',
+        'Global human rights diplomacy, Indian parliamentary debate, and an independent conference press corps running side by side under one roof.',
     },
     {
-      slug: 'ip' as EventSlug,
       index: '03',
-      title: 'Ethical Press Reporting',
-      committeeTag: 'IP · CONFERENCE PRESS',
+      label: 'SKILLS & EXPERIENCE',
+      title: 'Debate, Research & Craft',
       description:
-        'Chronicle committee proceedings across journalism, photography, and live delegate interviews while upholding accuracy and editorial integrity.',
+        'Build practical fluency in public speaking, coalition building, policy drafting, critical questioning, and ethical journalism.',
+    },
+    {
+      index: '04',
+      label: 'WHO CAN JOIN',
+      title: 'Open to All Delegates',
+      description:
+        'Designed for both first-time participants and seasoned debaters across collegiate disciplines—no prior MUN experience required.',
     },
   ],
   schedule: [

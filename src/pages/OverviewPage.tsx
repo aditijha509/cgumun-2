@@ -212,7 +212,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
 
             <div className="md:col-span-5 md:col-start-8">
               <p className="max-w-[38em] text-[clamp(0.9rem,1.12vw,1.12rem)] leading-[1.65] text-[#BFBDB8]">
-                Built for delegates who want rigorous debate across international law, Indian parliamentary politics, and responsible conference journalism—all converging at MBA Gallery on 15 Jan 2027.
+                Built for delegates who want rigorous debate across international law, Indian parliamentary politics, and responsible conference journalism—all converging at MBA Gallery on 15 &amp; 16 Jan 2027.
               </p>
             </div>
           </div>
@@ -244,7 +244,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
               <figcaption className="relative z-10 px-6 pb-6 pt-28 sm:px-7 sm:pb-7">
                 <div className="h-px w-10 bg-[#852D35]" aria-hidden="true" />
                 <p className="mt-4 font-hero text-xl sm:text-2xl font-semibold leading-snug text-[#FAF8F4] [text-shadow:0_2px_16px_rgba(0,0,0,0.9)]">
-                  One day of formal diplomacy, national policy scrutiny, and independent conference journalism.
+                  Two days of formal diplomacy, national policy scrutiny, and independent conference journalism.
                 </p>
                 <p className="mt-2 font-mono text-[10px] tracking-[0.2em] text-[#BFBDB8]/75">
                   DIPLOMACY · PARLIAMENT · PRESS CORPS
@@ -252,41 +252,64 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
               </figcaption>
             </figure>
 
-            {/* Right Interactive Editorial Forum Strips */}
-            <div className="md:col-span-7 flex flex-col justify-between gap-4">
-              {MUN_OVERVIEW_DATA.pillars.map((pillar) => (
-                <button
-                  key={pillar.index}
-                  type="button"
-                  onClick={() => onNavigate(pillar.slug)}
-                  className="group relative flex-1 flex flex-col justify-between border border-[#F0EEE9]/16 bg-[#111111] p-6 sm:p-7 text-left transition-colors duration-200 hover:border-[#852D35] hover:bg-[#141414] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#852D35]"
-                >
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="flex items-baseline gap-4 sm:gap-5">
-                      <span className="font-hero text-2xl sm:text-3xl font-bold leading-none text-[#852D35] tabular-nums">
-                        {pillar.index}
-                      </span>
-                      <div>
-                        <span className="block font-mono text-[10px] tracking-[0.2em] text-[#929292] transition-colors duration-200 group-hover:text-[#BFBDB8]">
-                          {pillar.committeeTag}
+            {/* Right Editorial Mission & Conference Highlights */}
+            <div className="md:col-span-7 flex flex-col border border-[#F0EEE9]/16 bg-[#111111]">
+              <div className="border-b border-[#F0EEE9]/14 px-6 py-7 sm:px-8 sm:py-8">
+                <span className="font-mono text-[10px] tracking-[0.22em] text-[#852D35] font-bold">
+                  THE MANDATE
+                </span>
+                <p className="mt-3 font-serif text-[clamp(1.35rem,2.15vw,1.95rem)] leading-[1.35] text-[#FAF8F4]">
+                  Step beyond textbooks into live chambers—defending policy, testing arguments under pressure, and crafting consensus that holds up to scrutiny.
+                </p>
+              </div>
+
+              <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 divide-[#F0EEE9]/12">
+                {MUN_OVERVIEW_DATA.highlights.map((item, idx) => (
+                  <div
+                    key={item.index}
+                    className={`flex flex-col justify-between p-6 sm:p-7 ${
+                      idx % 2 === 1 ? 'sm:border-l sm:border-[#F0EEE9]/12' : ''
+                    } ${idx >= 2 ? 'sm:border-t sm:border-[#F0EEE9]/12' : ''}`}
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-3">
+                        <span className="font-hero text-2xl font-bold leading-none text-[#852D35] tabular-nums">
+                          {item.index}
                         </span>
-                        <h3 className="mt-1.5 font-serif text-xl sm:text-2xl font-semibold text-[#FAF8F4]">
-                          {pillar.title}
-                        </h3>
+                        <span className="font-mono text-[10px] tracking-[0.18em] text-[#929292] text-right">
+                          {item.label}
+                        </span>
                       </div>
+                      <h3 className="mt-4 font-serif text-xl sm:text-2xl font-semibold text-[#FAF8F4]">
+                        {item.title}
+                      </h3>
                     </div>
 
-                    <span className="inline-flex items-center gap-2 font-mono text-[10px] sm:text-[11px] tracking-[0.18em] text-[#BFBDB8] transition-colors duration-200 group-hover:text-[#F0EEE9] whitespace-nowrap shrink-0 pt-1">
-                      <span>VIEW COMMITTEE</span>
-                      <ArrowRight className="h-3.5 w-3.5 text-[#852D35] transition-transform duration-200 group-hover:translate-x-1" />
-                    </span>
+                    <p className="mt-3 text-sm leading-relaxed text-[#BFBDB8]">
+                      {item.description}
+                    </p>
                   </div>
+                ))}
+              </div>
 
-                  <p className="mt-4 border-t border-[#F0EEE9]/10 pt-4 text-sm sm:text-[15px] leading-relaxed text-[#BFBDB8]">
-                    {pillar.description}
-                  </p>
-                </button>
-              ))}
+              <dl className="grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-4 border-t border-[#F0EEE9]/14 bg-[#0D0D0D] px-6 py-5 sm:px-8">
+                <div>
+                  <dt className="font-mono text-[9px] tracking-[0.2em] text-[#929292]">DATES</dt>
+                  <dd className="mt-1 font-mono text-xs tracking-[0.12em] text-[#FAF8F4]">15–16 JAN 2027</dd>
+                </div>
+                <div>
+                  <dt className="font-mono text-[9px] tracking-[0.2em] text-[#929292]">VENUE</dt>
+                  <dd className="mt-1 font-mono text-xs tracking-[0.12em] text-[#FAF8F4]">MBA GALLERY</dd>
+                </div>
+                <div>
+                  <dt className="font-mono text-[9px] tracking-[0.2em] text-[#929292]">FORUMS</dt>
+                  <dd className="mt-1 font-mono text-xs tracking-[0.12em] text-[#FAF8F4]">03 COMMITTEES</dd>
+                </div>
+                <div>
+                  <dt className="font-mono text-[9px] tracking-[0.2em] text-[#929292]">EXPERIENCE</dt>
+                  <dd className="mt-1 font-mono text-xs tracking-[0.12em] text-[#FAF8F4]">ALL LEVELS</dd>
+                </div>
+              </dl>
             </div>
           </div>
         </div>
